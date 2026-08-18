@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIBEIRO // CORE - AVALIAÇÃO 01</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body { background-color: #050505; color: #e5e5e5; font-family: 'Space Mono', monospace; }
+    h1, h2, h3, .font-street { font-family: 'Syne', sans-serif; }
+    
+    .input-brutal:focus {
+      outline: none;
+      box-shadow: 4px 4px 0px #a855f7, -1px -1px 0px #ec4899;
+      border-color: #e5e5e5;
+    }
+    
+    .btn-brutal {
+      transition: all 0.2s ease;
+      box-shadow: 4px 4px 0px #a855f7;
+    }
+    .btn-brutal:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #a855f7;
+    }
+    .btn-brutal:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0px 0px 0px #a855f7;
+    }
+    
+    .tab-content { display: none; animation: slideIn 0.3s ease-out forwards; }
+    .tab-content.active { display: block; }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-purple-500 selection:text-white">
+
+  <!-- Cabeçalho -->
+  <header class="border-b-2 border-zinc-800 bg-[#050505] sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col xl:flex-row justify-between items-center gap-6">
+      <div class="text-4xl font-black font-street tracking-tighter uppercase flex items-center gap-3">
+        <span class="bg-gradient-to-r from-purple-500 to-pink-500 text-transparent bg-clip-text">RIBEIRO</span>
+        <span class="text-zinc-600">//</span>
+        <span>CORE</span>
+      </div>
+      
+      <!-- Navegação dos 6 Exercícios -->
+      <nav class="flex flex-wrap justify-center gap-2 font-bold text-xs">
+        <button onclick="showTab('ex1', event)" class="nav-link px-4 py-2 uppercase border-2 border-purple-500 bg-purple-500/10 text-purple-400">1. Frete</button>
+        <button onclick="showTab('ex2', event)" class="nav-link px-4 py-2 uppercase border-2 border-zinc-800 text-zinc-500 hover:text-white hover:border-zinc-500 transition-colors">2. Folha</button>
+        <button onclick="showTab('ex3', event)" class="nav-link px-4 py-2 uppercase border-2 border-zinc-800 text-zinc-500 hover:text-white hover:border-zinc-500 transition-colors">3. Produção</button>
+        <button onclick="showTab('ex4', event)" class="nav-link px-4 py-2 uppercase border-2 border-zinc-800 text-zinc-500 hover:text-white hover:border-zinc-500 transition-colors">4. Hotel</button>
+        <button onclick="showTab('ex5', event)" class="nav-link px-4 py-2 uppercase border-2 border-zinc-800 text-zinc-500 hover:text-white hover:border-zinc-500 transition-colors">5. Treinos</button>
+        <button onclick="showTab('ex6', event)" class="nav-link px-4 py-2 uppercase border-2 border-zinc-800 text-zinc-500 hover:text-white hover:border-zinc-500 transition-colors">6. Vendas</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-6 py-12 flex-1">
+
+    <!-- ================= EXERCÍCIO 1 ================= -->
+    <section id="ex1" class="tab-content active">
+      <div class="mb-8">
+        <h2 class="text-4xl font-street font-black uppercase text-white mb-2">1. Frete & Logística</h2>
+        <p class="text-purple-400 text-sm">Preço combustível, regiões (1, 2, 3), desconto >1000 peças e rastreamento fixo.</p>
+      </div>
+      
+      <div class="border-2 border-zinc-800 bg-[#0a0a0a] p-8">
+        <div class="mb-6 pb-6 border-b-2 border-zinc-800">
+          <label class="block text-zinc-400 text-xs uppercase mb-2">Configuração Inicial: Preço do Litro de Combustível (R$)</label>
+          <input type="number" id="ex1-comb" class="input-brutal w-full md:w-1/3 bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="Ex: 5.80" value="5.80">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Código do Pedido (Único)</label><input type="text" id="ex1-cod" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold" placeholder="REQ-01"></div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Região (1: Sudeste | 2: Sul | 3: Centro-Oeste)</label><input type="number" id="ex1-regiao" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="1, 2 ou 3"></div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Distância (KM)</label><input type="number" id="ex1-dist" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="150"></div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Quantidade de Peças</label><input type="number" id="ex1-pecas" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="1200"></div>
+          <div class="flex items-center pt-6">
+            <input type="checkbox" id="ex1-rastreio" class="w-6 h-6 bg-zinc-900 border-2 border-zinc-800 accent-purple-500 cursor-pointer">
+            <label for="ex1-rastreio" class="ml-3 text-white uppercase text-xs font-bold cursor-pointer">+ Rastreamento (R$ 200)</label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 border-t-2 border-zinc-800 pt-6">
+          <button onclick="adicionarPedidoFrete()" class="btn-brutal bg-white text-black font-black uppercase text-xs px-6 py-3">Adicionar Pedido</button>
+          <button onclick="gerarRelatorioFrete()" class="border-2 border-zinc-600 text-zinc-400 font-bold uppercase text-xs hover:bg-zinc-800 px-6 py-3">Gerar Relatório Final</button>
+          <span id="ex1-status" class="hidden text-pink-500 self-center font-bold text-sm"></span>
+        </div>
+      </div>
+      <div id="relatorio-ex1" class="mt-8 empty:hidden"></div>
+    </section>
+
+    <!-- ================= EXERCÍCIO 2 ================= -->
+    <section id="ex2" class="tab-content">
+      <div class="mb-8">
+        <h2 class="text-4xl font-street font-black uppercase text-white mb-2">2. Folha de Pagamento Avançada</h2>
+        <p class="text-purple-400 text-sm">Cargos (F/G), Turnos (M/V/N), auxílio-alimentação e bônus de desempenho.</p>
+      </div>
+      
+      <div class="border-2 border-zinc-800 bg-[#0a0a0a] p-8">
+        <div class="mb-6 pb-6 border-b-2 border-zinc-800">
+          <label class="block text-zinc-400 text-xs uppercase mb-2">Configuração Inicial: Valor do Salário Mínimo (R$)</label>
+          <input type="number" id="ex2-salmin" class="input-brutal w-full md:w-1/3 bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="Ex: 1412.00" value="1412.00">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Código Funcionário (Único)</label><input type="text" id="ex2-cod" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold" placeholder="FUNC-01"></div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Horas Trabalhadas no Mês</label><input type="number" id="ex2-horas" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="160"></div>
+          <div>
+            <label class="block text-zinc-500 text-xs uppercase mb-2">Categoria</label>
+            <select id="ex2-cat" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold">
+              <option value="F">F - Operacional</option>
+              <option value="G">G - Gerente</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-zinc-500 text-xs uppercase mb-2">Turno</label>
+            <select id="ex2-turno" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold">
+              <option value="M">M - Matutino</option>
+              <option value="V">V - Vespertino</option>
+              <option value="N">N - Noturno</option>
+            </select>
+          </div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Nota de Desempenho (0 a 10)</label><input type="number" id="ex2-nota" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="8.5"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 border-t-2 border-zinc-800 pt-6">
+          <button onclick="adicionarFuncionarioRh()" class="btn-brutal bg-purple-500 text-white font-black uppercase text-xs px-6 py-3">Cadastrar Funcionário</button>
+          <button onclick="gerarRelatorioRh()" class="border-2 border-zinc-600 text-zinc-400 font-bold uppercase text-xs hover:bg-zinc-800 px-6 py-3">Gerar Relatório Final</button>
+          <span id="ex2-status" class="hidden text-pink-500 self-center font-bold text-sm"></span>
+        </div>
+      </div>
+      <div id="relatorio-ex2" class="mt-8 empty:hidden"></div>
+    </section>
+
+    <!-- ================= EXERCÍCIO 3 ================= -->
+    <section id="ex3" class="tab-content">
+      <div class="mb-8">
+        <h2 class="text-4xl font-street font-black uppercase text-white mb-2">3. Controle de Produção</h2>
+        <p class="text-purple-400 text-sm">Ordens de produção, tipos (1, 2, 3), estoque inicial e alertas de criticidade.</p>
+      </div>
+      
+      <div class="border-2 border-zinc-800 bg-[#0a0a0a] p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Código da Ordem (Único)</label><input type="text" id="ex3-cod" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold" placeholder="OP-01"></div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Código do Produto</label><input type="text" id="ex3-prod" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold" placeholder="PROD-A"></div>
+          <div>
+            <label class="block text-zinc-500 text-xs uppercase mb-2">Tipo do Produto</label>
+            <select id="ex3-tipo" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold">
+              <option value="1">1 - Padrão</option>
+              <option value="2">2 - Premium</option>
+              <option value="3">3 - Sob Encomenda</option>
+            </select>
+          </div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Quantidade Produzida</label><input type="number" id="ex3-qtd" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="1000"></div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Custo Unitário Base (R$)</label><input type="number" id="ex3-custo" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="45.50"></div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Estoque Inicial</label><input type="number" id="ex3-estq" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="200"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 border-t-2 border-zinc-800 pt-6">
+          <button onclick="adicionarOrdemProd()" class="btn-brutal bg-white text-black font-black uppercase text-xs px-6 py-3">Cadastrar Ordem</button>
+          <button onclick="gerarRelatorioProd()" class="border-2 border-zinc-600 text-zinc-400 font-bold uppercase text-xs hover:bg-zinc-800 px-6 py-3">Gerar Relatório Final</button>
+          <span id="ex3-status" class="hidden text-pink-500 self-center font-bold text-sm"></span>
+        </div>
+      </div>
+      <div id="relatorio-ex3" class="mt-8 empty:hidden"></div>
+    </section>
+
+    <!-- ================= EXERCÍCIO 4 ================= -->
+    <section id="ex4" class="tab-content">
+      <div class="mb-8">
+        <h2 class="text-4xl font-street font-black uppercase text-white mb-2">4. Reservas de Hotel</h2>
+        <p class="text-purple-400 text-sm">Tarifação dinâmica, tipos de quarto (S, L, P), temporadas (B, A, F) e café da manhã.</p>
+      </div>
+      
+      <div class="border-2 border-zinc-800 bg-[#0a0a0a] p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 pb-6 border-b-2 border-zinc-800">
+          <div><label class="block text-zinc-400 text-xs uppercase mb-2">Valor Base Diária Padrão (R$)</label><input type="number" id="ex4-base" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" value="200"></div>
+          <div><label class="block text-zinc-400 text-xs uppercase mb-2">Valor Café da Manhã por Hóspede/Dia (R$)</label><input type="number" id="ex4-cafe" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" value="35"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Código da Reserva (Único)</label><input type="text" id="ex4-cod" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold" placeholder="RES-01"></div>
+          <div>
+            <label class="block text-zinc-500 text-xs uppercase mb-2">Tipo de Quarto</label>
+            <select id="ex4-quarto" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold">
+              <option value="S">S - Standard</option>
+              <option value="L">L - Luxo</option>
+              <option value="P">P - Premium</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-zinc-500 text-xs uppercase mb-2">Temporada</label>
+            <select id="ex4-temp" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold">
+              <option value="B">B - Baixa</option>
+              <option value="A">A - Alta</option>
+              <option value="F">F - Feriado</option>
+            </select>
+          </div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Quantidade de Diárias</label><input type="number" id="ex4-dias" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="4"></div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Número de Hóspedes</label><input type="number" id="ex4-hosp" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="2"></div>
+          <div>
+            <label class="block text-zinc-500 text-xs uppercase mb-2">Café da Manhã Incluso?</label>
+            <select id="ex4-temcafe" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold">
+              <option value="S">Sim</option>
+              <option value="N">Não</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 border-t-2 border-zinc-800 pt-6">
+          <button onclick="adicionarReservaHotel()" class="btn-brutal bg-purple-500 text-white font-black uppercase text-xs px-6 py-3">Adicionar Reserva</button>
+          <button onclick="gerarRelatorioHotel()" class="border-2 border-zinc-600 text-zinc-400 font-bold uppercase text-xs hover:bg-zinc-800 px-6 py-3">Gerar Relatório Final</button>
+          <span id="ex4-status" class="hidden text-pink-500 self-center font-bold text-sm"></span>
+        </div>
+      </div>
+      <div id="relatorio-ex4" class="mt-8 empty:hidden"></div>
+    </section>
+
+    <!-- ================= EXERCÍCIO 5 ================= -->
+    <section id="ex5" class="tab-content">
+      <div class="mb-8">
+        <h2 class="text-4xl font-street font-black uppercase text-white mb-2">5. Treinos & Risco de Lesão</h2>
+        <p class="text-purple-400 text-sm">Controle de carga semanal, posições (G, Z, M, A) e tipos de treino (F, T, E).</p>
+      </div>
+      
+      <div class="border-2 border-zinc-800 bg-[#0a0a0a] p-8">
+        <div class="mb-6 pb-6 border-b-2 border-zinc-800">
+          <label class="block text-zinc-400 text-xs uppercase mb-2">Carga Máxima Semanal Recomendada (Pontos)</label>
+          <input type="number" id="ex5-cargamax" class="input-brutal w-full md:w-1/3 bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" value="500">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Código do Treino (Único)</label><input type="text" id="ex5-cod" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold" placeholder="TR-01"></div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Nome do Jogador</label><input type="text" id="ex5-nome" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold" placeholder="Carlos Silva"></div>
+          <div>
+            <label class="block text-zinc-500 text-xs uppercase mb-2">Posição</label>
+            <select id="ex5-pos" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold">
+              <option value="G">G - Goleiro</option>
+              <option value="Z">Z - Zagueiro</option>
+              <option value="M">M - Meio-campo</option>
+              <option value="A">A - Atacante</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-zinc-500 text-xs uppercase mb-2">Tipo de Treino</label>
+            <select id="ex5-tipo" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold">
+              <option value="F">F - Físico (1.5)</option>
+              <option value="T">T - Técnico (1.2)</option>
+              <option value="E">E - Estratégico (1.0)</option>
+            </select>
+          </div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Duração (Minutos)</label><input type="number" id="ex5-dur" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="90"></div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Intensidade (1 a 10)</label><input type="number" id="ex5-int" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" placeholder="8"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 border-t-2 border-zinc-800 pt-6">
+          <button onclick="adicionarTreinoEsporte()" class="btn-brutal bg-white text-black font-black uppercase text-xs px-6 py-3">Cadastrar Treino</button>
+          <button onclick="gerarRelatorioEsporte()" class="border-2 border-zinc-600 text-zinc-400 font-bold uppercase text-xs hover:bg-zinc-800 px-6 py-3">Gerar Relatório Final</button>
+          <span id="ex5-status" class="hidden text-pink-500 self-center font-bold text-sm"></span>
+        </div>
+      </div>
+      <div id="relatorio-ex5" class="mt-8 empty:hidden"></div>
+    </section>
+
+    <!-- ================= EXERCÍCIO 6 ================= -->
+    <section id="ex6" class="tab-content">
+      <div class="mb-8">
+        <h2 class="text-4xl font-street font-black uppercase text-white mb-2">6. Vendas & Comissões</h2>
+        <p class="text-purple-400 text-sm">Metas de vendas, regiões, clientes (PF/PJ) e comissões incrementais.</p>
+      </div>
+      
+      <div class="border-2 border-zinc-800 bg-[#0a0a0a] p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 pb-6 border-b-2 border-zinc-800">
+          <div><label class="block text-zinc-400 text-xs uppercase mb-2">Meta Mensal por Vendedor (R$)</label><input type="number" id="ex6-meta" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" value="10000"></div>
+          <div><label class="block text-zinc-400 text-xs uppercase mb-2">Percentual Base de Comissão (%)</label><input type="number" id="ex6-comissbase" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white font-bold" value="5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Código da Venda (Único)</label><input type="text" id="ex6-cod" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold" placeholder="V-01"></div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Código do Vendedor</label><input type="text" id="ex6-vend" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold" placeholder="VEND-10"></div>
+          <div>
+            <label class="block text-zinc-500 text-xs uppercase mb-2">Região da Loja</label>
+            <select id="ex6-reg" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold">
+              <option value="1">1 - Norte</option>
+              <option value="2">2 - Nordeste</option>
+              <option value="3">3 - Sudeste</option>
+              <option value="4">4 - Sul</option>
+            </select>
+          </div>
+          <div><label class="block text-zinc-500 text-xs uppercase mb-2">Valor da Venda (R$)</label><input type="number" id="ex6-valor" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold" placeholder="2500"></div>
+          <div>
+            <label class="block text-zinc-500 text-xs uppercase mb-2">Tipo de Cliente</label>
+            <select id="ex6-cliente" class="input-brutal w-full bg-zinc-900 border-2 border-zinc-800 p-3 text-white uppercase font-bold">
+              <option value="PF">PF - Pessoa Física (+2%)</option>
+              <option value="PJ">PJ - Pessoa Jurídica (+3%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 border-t-2 border-zinc-800 pt-6">
+          <button onclick="adicionarVendaLoja()" class="btn-brutal bg-purple-500 text-white font-black uppercase text-xs px-6 py-3">Registrar Venda</button>
+          <button onclick="gerarRelatorioLoja()" class="border-2 border-zinc-600 text-zinc-400 font-bold uppercase text-xs hover:bg-zinc-800 px-6 py-3">Gerar Relatório Final</button>
+          <span id="ex6-status" class="hidden text-pink-500 self-center font-bold text-sm"></span>
+        </div>
+      </div>
+      <div id="relatorio-ex6" class="mt-8 empty:hidden"></div>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
+
