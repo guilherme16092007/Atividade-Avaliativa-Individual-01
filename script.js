@@ -18,9 +18,9 @@ function showTab(tabId, event) {
     setTimeout(() => el.classList.add('hidden'), 3500);
   }
   
-  // ==========================================
+
   // EXERCÍCIO 1: FRETE
-  // ==========================================
+ 
   let dbFrete = [];
   let codsFrete = [];
   
@@ -110,9 +110,9 @@ function showTab(tabId, event) {
       </div>`;
   }
   
-  // ==========================================
+
   // EXERCÍCIO 2: FOLHA DE PAGAMENTO
-  // ==========================================
+
   let dbRh = [];
   let codsRh = [];
   let faixaBonusCount = { '10': 0, '5': 0, '2': 0, '0': 0 };
@@ -216,9 +216,9 @@ function showTab(tabId, event) {
       </div>`;
   }
   
-  // ==========================================
+ 
   // EXERCÍCIO 3: CONTROLE DE PRODUÇÃO
-  // ==========================================
+
   let dbProd = [];
   let codsProd = [];
   
@@ -311,9 +311,9 @@ function showTab(tabId, event) {
       </div>`;
   }
   
-  // ==========================================
+
   // EXERCÍCIO 4: RESERVAS DE HOTEL
-  // ==========================================
+  
   let dbHotel = [];
   let codsHotel = [];
   
@@ -407,9 +407,9 @@ function showTab(tabId, event) {
       </div>`;
   }
   
-  // ==========================================
+
   // EXERCÍCIO 5: TREINOS ESPORTIVOS
-  // ==========================================
+
   let dbTreino = [];
   let codsTreino = [];
   
@@ -504,9 +504,9 @@ function showTab(tabId, event) {
       </div>`;
   }
   
-  // ==========================================
+
   // EXERCÍCIO 6: VENDAS & COMISSÕES
-  // ==========================================
+
   let dbVendas = [];
   let codsVendas = [];
   
